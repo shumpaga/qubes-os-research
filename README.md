@@ -9,6 +9,8 @@ Notes and research on [Qubes OS](https://www.qubes-os.org), a security-focused d
   - [`outline.md`](docs-index/outline.md) has each page's section headings, linked directly. Search it to find which page covers a topic.
   - [`pages.csv`](docs-index/pages.csv) holds the same entries as a table, handy for tracking what you have read.
 - [`scripts/build_docs_index.py`](scripts/build_docs_index.py) regenerates the index. It needs only Python 3 and its standard library.
+- [`notes/`](notes/) holds study notes on specific topics, drawn from the official documentation:
+  - [`01-installation-and-boot.md`](notes/01-installation-and-boot.md) covers hardware, installation security, verifying the download, the installer, first-boot choices and boot security, for Qubes OS 4.3.2.
 
 ## Refreshing the index
 
