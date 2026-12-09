@@ -1,10 +1,10 @@
 # Qubes OS documentation: index
 
-A map of the official Qubes OS documentation at <https://doc.qubes-os.org>: every page, in the order of the site's own table of contents, with a link and a rough size. Nothing has been read or summarized yet; this is the starting point for that.
+A map of the official Qubes OS documentation at <https://doc.qubes-os.org>: every page, in the order of the site's own table of contents, with a link and a rough size. What we have learned from these pages is in the [handbook](../HANDBOOK.md), and its [study coverage](../HANDBOOK.md#54-study-coverage) shows which pages we have read.
 
 - **Source:** [`QubesOS/qubes-doc`](https://github.com/QubesOS/qubes-doc), branch `main`, commit [`a3a30a8`](https://github.com/QubesOS/qubes-doc/commit/a3a30a8e4adf8f6882889be05bc9ae263a287b6a) (2026-11-10). The site is built from these files.
 - **Links** go to `https://doc.qubes-os.org/en/latest/…`, the documentation of the latest supported release.
-- **Generated** 2026-12-08 by [`scripts/build_docs_index.py`](../scripts/build_docs_index.py); run it again to refresh.
+- **Generated** 2026-12-09 by [`scripts/build_docs_index.py`](../scripts/build_docs_index.py); run it again to refresh.
 - **Also here:** [`outline.md`](outline.md) lists every page's section headings, each linked; [`pages.csv`](pages.csv) has the same entries as a table.
 
 ## At a glance

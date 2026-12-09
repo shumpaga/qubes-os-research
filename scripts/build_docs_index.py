@@ -523,7 +523,8 @@ def render_readme(parts, docs, meta):
         "",
         "A map of the official Qubes OS documentation at <https://doc.qubes-os.org>: every page, "
         "in the order of the site's own table of contents, with a link and a rough size. "
-        "Nothing has been read or summarized yet; this is the starting point for that.",
+        "What we have learned from these pages is in the [handbook](../HANDBOOK.md), and its "
+        "[study coverage](../HANDBOOK.md#54-study-coverage) shows which pages we have read.",
         "",
         "- **Source:** [`QubesOS/qubes-doc`](%s), branch `%s`, commit [`%s`](%s/commit/%s) (%s). "
         "The site is built from these files." % (
