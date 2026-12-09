@@ -3,7 +3,7 @@
 Our study of [Qubes OS](https://www.qubes-os.org), a security-focused desktop operating system that runs everything in isolated virtual machines called *qubes*. The goal: decide as a team whether to move to it, and how to try it safely.
 
 > [!TIP]
-> **Start with the [handbook](HANDBOOK.md).** Everything we've learned is in that one page. Part I is a 13-minute decision briefing.
+> **Start with the [handbook](HANDBOOK.md).** Everything we've learned is in that one page. Part I is a 14-minute decision briefing.
 
 ## Find your way
 

@@ -9,13 +9,13 @@ Everything we have learned so far about Qubes OS, in one place: a decision brief
 | **Covers** | Qubes OS 4.3, installer image 4.3.2 |
 | **Based on** | The official docs (source commit `a3a30a8`, 2026-11-10), the Qubes security pack (commit `61a418d`, 2026-12-07) and the website's download data (commit `f8abb90`) |
 | **Last checked** | 2026-12-09 |
-| **Reading time** | Part I: about 13 min · Parts I to IV: about 55 min |
+| **Reading time** | Part I: about 14 min · Parts I to IV: about 55 min |
 
 ## Contents
 
 | | Part | What you get | Reading time |
 |---|---|---|---|
-| 🧭 | [**I. Decision briefing**](#part-i-decision-briefing) | What Qubes is, what it protects and what it doesn't, its security record, its costs, and our proposal | 13 min |
+| 🧭 | [**I. Decision briefing**](#part-i-decision-briefing) | What Qubes is, what it protects and what it doesn't, its security record, its costs, and our proposal | 14 min |
 | 🧱 | [**II. How Qubes works**](#part-ii-how-qubes-works) | The concepts to know before touching it: qube types, templates, networking, moving data, trust | 11 min |
 | 🛠️ | [**III. Installation runbook**](#part-iii-installation-runbook) | Step by step from choosing hardware to the first update, with a check at each step | 22 min |
 | 🚧 | [**IV. Daily use (to study next)**](#part-iv-daily-use-to-study-next) | Placeholders: what we know, what to find out, what to read | 8 min |
@@ -46,7 +46,7 @@ Coloured boxes: **Note** gives background, **Tip** is our recommendation, **Impo
 - **What it buys us.** Containment. If a website, an email attachment or a USB device compromises one qube, the design keeps the others safe. Network cards and USB controllers are isolated in their own qubes, and risky files can be opened in throwaway *disposable* qubes.
 - **What it doesn't.** It does nothing for apps inside the same qube. It can't fix compromised hardware or firmware. If the admin qube (dom0) or the hypervisor falls, everything falls. It offers no special privacy outside its Whonix (Tor) qubes.
 - **What it costs.** Compatible hardware: VT-x and VT-d, 16 GB of RAM and a fast SSD are recommended, and Intel is preferred. Slower disk access, no GPU acceleration, new habits, and steady maintenance: updates, frequent restarts, template and release upgrades. Help comes from the community, not from a paid service.
-- **Security record.** 128 security bulletins since 2011. All 30 bulletins from 2024 to 2026 were fixed by ordinary updates, and most needed a restart. About a third were CPU flaws, a third were in Xen, and a third in Qubes' own code, including the clipboard and the coloured window frames in December 2026.
+- **Security record.** 128 security bulletins since 2011. All 30 bulletins from 2024 to 2026 told users to keep updating normally, and nearly all required a restart. About a third were CPU flaws, a third were in Xen, and a third in Qubes' own code, including the clipboard and the coloured window frames in December 2026.
 - **💭 Proposal.** Don't migrate yet. Study the daily-use topics, then run a four-week pilot on one or two spare, compatible computers with clear success criteria ([1.9](#19-proposal-a-time-boxed-pilot)). Decide after the pilot.
 
 ### 1.2 What Qubes OS is
@@ -150,12 +150,13 @@ When a vulnerability affects Qubes, its security team publishes a signed **Qubes
 
 - All 30 tell you to keep updating normally, with the Qubes Update tool or its command-line equivalents.
 - One of them (QSB-122, about APT) adds a required order for people who update from the command line: dom0 first, then the templates. It also says never to update a qube with `apt` directly, "as this bypasses built-in Qubes OS update security measures."
-- 25 of the 30 say that something must be restarted afterwards: dom0, the affected qubes, or the whole user session.
+- 27 of the 30 require a restart afterwards: of dom0 (that is, the whole computer), of the affected qubes, or of the user session. Two of them, QSB-127 and QSB-128, drop a word ("you must all running qubes") but plainly mean a restart. QSB-122 recommends one; only QSB-099 and QSB-118 mention none.
+- Not every fix arrived at once. When QSB-108 came out (2025), Qubes shipped AMD's microcode fix for non-server CPUs, but AMD hadn't released one for server CPUs yet. Their owners had to wait, or look for a firmware update from the motherboard maker.
 
 **Canaries.** The security team also publishes signed statements called *canaries*. The latest, canary 049 (2026-12-03), states that "No warrants have ever been served to us with regard to the Qubes OS Project", repeats the master signing key's fingerprint, and announces the next canary for the first fourteen days of March 2027. We checked both of its signatures ([5.5](#55-fact-check-log)).
 
 > 💭 **Analysis.**
-> - **Hardware matters.** About a third of recent bulletins are CPU flaws. Intel CPUs get microcode fixes through normal Qubes updates; AMD laptops and desktops mostly get them through firmware updates from the computer maker ([3.2](#32-hardware)).
+> - **Hardware matters.** About a third of recent bulletins are CPU flaws. Intel CPUs get microcode fixes through normal Qubes updates. The docs say AMD laptops and desktops typically get them only through firmware updates from the computer maker ([3.2](#32-hardware)); QSB-108 was an exception.
 > - **The safety features have bugs too.** In 2026 alone, bulletins fixed flaws in the clipboard, the coloured frames, file copying, split-gpg2 and the CTAP proxy. Read "unforgeable" and "secure" in the docs as design goals that get fixed when broken, not as guarantees.
 > - **The fix is nearly always the same:** update, then restart. Plan for frequent restarts.
 > - **2026 had the most bulletins of any year** (19), after only 3 in 2025. The bulletins don't say why, and this data can't tell more bugs from more scrutiny.
@@ -166,14 +167,14 @@ When a vulnerability affects Qubes, its security team publishes a signed **Qubes
 
 | Area | Cost |
 |---|---|
-| 💻 **Hardware** | A 64-bit Intel or AMD CPU with VT-x/AMD-V, EPT/RVI and VT-d/AMD-Vi. 6 GB of RAM minimum, 16 GB recommended. 32 GB of disk minimum, 128 GB on a fast SSD recommended. Intel integrated graphics are strongly recommended; Nvidia may need a lot of troubleshooting. Meeting the requirements doesn't guarantee that Qubes runs ([3.2](#32-hardware)). |
-| 🐢 **Performance** | Several qubes start at boot and share the machine. Reading from disk is slower because of the virtualization. The FAQ's advice is more powerful hardware: a fast CPU, a lot of memory and fast SSDs. |
-| 🎮 **Graphics** | No GPU acceleration: qubes render graphics on the CPU. Giving a qube its own GPU is possible but "currently not recommended": it takes significant effort, a second GPU and security trade-offs. The FAQ suggests a separate device for GPU-heavy work. |
-| 🎓 **Learning curve** | "Prior experience with Linux can be helpful." New habits: install software in templates, copy text with two extra shortcuts, move files with "Copy to Other AppVM…", decide which qube each task belongs in. |
-| 🔧 **Maintenance** | Update dom0 and every template, and restart often ([1.5](#15-security-record)). Move templates to new Fedora and Debian releases as old ones reach end of life. Upgrade Qubes itself within six months of each new release ([2.10](#210-releases-and-support)). |
-| 🤝 **Support** | A forum and mailing lists. The docs say plainly: "They are *not* your personal, paid support service. **No one owes you a reply.**" We found no mention of paid support in the docs. |
-| 💶 **Money** | The OS is free. Certified computers are sold with Qubes preinstalled. |
-| 🚫 **Not possible** | Several users on one computer; UEFI Secure Boot; running Qubes inside a virtual machine, so trying it needs real hardware |
+| 💻&nbsp;**Hardware** | A 64-bit Intel or AMD CPU with VT-x/AMD-V, EPT/RVI and VT-d/AMD-Vi. 6 GB of RAM minimum, 16 GB recommended. 32 GB of disk minimum, 128 GB on a fast SSD recommended. Intel integrated graphics are strongly recommended; Nvidia may need a lot of troubleshooting. Meeting the requirements doesn't guarantee that Qubes runs ([3.2](#32-hardware)). |
+| 🐢&nbsp;**Performance** | Several qubes start at boot and share the machine. Reading from disk is slower because of the virtualization. The FAQ's advice is more powerful hardware: a fast CPU, a lot of memory and fast SSDs. |
+| 🎮&nbsp;**Graphics** | No GPU acceleration: qubes render graphics on the CPU. Giving a qube its own GPU is possible but "currently not recommended": it takes significant effort, a second GPU and security trade-offs. The FAQ suggests a separate device for GPU-heavy work. |
+| 🎓&nbsp;**Learning&nbsp;curve** | "Prior experience with Linux can be helpful." New habits: install software in templates, copy text with two extra shortcuts, move files with "Copy to Other AppVM…", decide which qube each task belongs in. |
+| 🔧&nbsp;**Maintenance** | Update dom0 and every template, and restart often ([1.5](#15-security-record)). Move templates to new Fedora and Debian releases as old ones reach end of life. Upgrade Qubes itself within six months of each new release ([2.10](#210-releases-and-support)). |
+| 🤝&nbsp;**Support** | A forum and mailing lists. The docs say plainly: "They are *not* your personal, paid support service. **No one owes you a reply.**" We found no mention of paid support in the docs. |
+| 💶&nbsp;**Money** | The OS is free. Certified computers are sold with Qubes preinstalled. |
+| 🚫&nbsp;**Not&nbsp;supported** | Several users on one computer. UEFI Secure Boot. Installing Qubes inside a virtual machine: some users manage it, but it's "neither recommended nor supported", so plan the pilot on real hardware. |
 
 > 💭 **Analysis.** Recent releases came about two years apart (4.1 in February 2022, 4.2 in December 2023, 4.3 in December 2025). Expect a full release upgrade every two years or so, with a six-month window each time, on top of the template upgrades.
 
@@ -351,7 +352,7 @@ Device emulation for HVMs (QEMU) runs in separate helper VMs called *stub domain
 | **Management qube** | Used to automate the system's configuration with Salt | n/a |
 
 > [!TIP]
-> Forum posts and older pages use earlier names: **AppVM** or **TemplateBasedVM** (app qube), **TemplateVM** (template), **DisposableVM** or **DispVM** (disposable), **DVM template** (disposable template), **StandaloneVM** (standalone), **GuiVM** or **GUI domain** (interface qube), and **netvm** (net qube).
+> Forum posts and older pages use earlier names: **AppVM** or **TemplateBasedVM** (app qube), **TemplateVM** (template), **DisposableVM** or **DispVM** (disposable), **DVM template** (disposable template), **StandaloneVM** (standalone) and **GuiVM** or **GUI domain** (interface qube). The net qube setting is still named `netvm` internally, as in `qvm-prefs <qube> netvm <net-qube>`.
 
 <sub>📄 **Sources:** [Glossary: qube types and properties](https://doc.qubes-os.org/en/latest/user/reference/glossary.html#qube-types-and-properties)</sub>
 
@@ -481,7 +482,7 @@ The **trusted computing base (TCB)** is the code whose compromise breaks the who
 - **QEMU stays outside it,** thanks to Xen stub domains ([2.2](#22-the-architecture-on-one-page)).
 - **Some of it is trusted "more or less 'blindly'".** The project can't afford to audit everything: Xen, Xen's xenstore and block backends in dom0, RPM's signature checks on dom0 updates and, to a degree, dom0's log viewers.
 - **Software vendors.** Isolation can't fix backdoored apps, so "we must trust at least some of the vendors". In practice that means the Fedora Project, and the update tools in the qubes (`dnf` and `rpm`) must be trustworthy too.
-- **dom0 runs an older Fedora by design.** dom0 is on Fedora 41, older than the Fedora releases supported for templates (43 and 44). The docs explain that qubes can reach only a few dom0 interfaces, and that Qubes updates those itself, so "we consider it safe to continue using a given base distribution in dom0 even after it has reached end-of-life (EOL)."
+- **dom0 stays on an older Fedora.** dom0 is on Fedora 41, older than the Fedora releases supported for templates (43 and 44). The docs explain that qubes can reach only a few dom0 interfaces, and that Qubes updates those itself, so "we consider it safe to continue using a given base distribution in dom0 even after it has reached end-of-life (EOL)."
 
 <details>
 <summary><b>The full list of security-critical components</b></summary>
@@ -1083,7 +1084,8 @@ The FAQ says you shouldn't install Qubes alongside another operating system, bec
 **What we know**
 - Updates go through the **Qubes Update** tool (tray icon, or App Menu → Qubes Tools). Restart dom0 after Xen, kernel or microcode updates, and restart qubes after their template updates ([3.9](#39-right-after-installing)).
 - Updating over Tor "can take a very long time".
-- From the command line, dom0 must be updated first and the templates after it, with `qubes-dom0-update` and `qubes-vm-update`. Never update a qube with `apt` directly, which "bypasses built-in Qubes OS update security measures" (QSB-122).
+- The command-line equivalents are `qubes-dom0-update` for dom0 and `qubes-vm-update` for templates. The docs advise against updating with `dnf update` or `apt update` directly, since these "bypass built-in Qubes OS update security measures"; installing packages that way is fine.
+- QSB-122 (2026) asked command-line users to update dom0 first and the templates after it. The Qubes Update tool "automatically handles updating in the correct order".
 
 **What to find out**
 - How does dom0 get updates without a network connection?
@@ -1197,11 +1199,11 @@ The FAQ says you shouldn't install Qubes alongside another operating system, bec
 **What we know**
 - **Split GPG** keeps private keys in a separate, network-isolated qube. Other qubes can ask it to sign or decrypt, but never get the keys.
 - **The CTAP proxy** lets you use two-factor authentication devices without exposing the browser to the full USB stack.
-- Both had security bulletins in 2026 (QSB-120 and QSB-124, [1.5](#15-security-record)).
+- Split GPG comes in two versions with separate packages: the original Split GPG and Split GPG-2. In 2026, bulletins fixed flaws in Split GPG-2 (QSB-124, which didn't affect the original) and in the CTAP proxy (QSB-120) ([1.5](#15-security-record)).
 - The docs also cover multi-factor login and passwordless root access inside qubes.
 
 **What to find out**
-- Do our GPG and SSH keys belong in a split setup?
+- Do our GPG and SSH keys belong in a split setup, and with which version of Split GPG?
 - Can we use security keys for web logins?
 - Should the screen lock get a second factor ([3.8](#38-first-boot-and-initial-setup))?
 
@@ -1224,11 +1226,12 @@ The FAQ says you shouldn't install Qubes alongside another operating system, bec
 
 **What we know**
 - Salt is supported natively, through a dedicated management qube. The unofficial ansible-qubes toolkit hasn't been reviewed by the Qubes team, and letting it manage dom0 "may be a security risk".
+- Qubes 4.3 lists "Support for Ansible" among its new experimental features. ⚠️ The FAQ doesn't mention it yet.
 - Policies in `/etc/qubes/policy.d` decide which qubes may do what to each other ([2.7](#27-moving-data-between-qubes)).
 - Every task can be done on the command line. Qubes has one user per computer.
 
 **What to find out**
-- Can we provision a standard setup with Salt?
+- Can we provision a standard setup with Salt? How mature is the new Ansible support?
 - How do we manage several computers?
 - How do policies and qrexec work in practice?
 
@@ -1300,7 +1303,7 @@ We found these while reading. Treat the affected instructions with care, or chec
 |---|---|---|
 | D1 | Installation guide, boot menu | It lists "Install Qubes OS **4.2.1** using kernel-latest", a label left over from an older release. |
 | D2 | Verifying signatures | One paragraph writes `Qubes-RX-86_64.iso`, missing the `x`; the real names end in `x86_64.iso`. |
-| D3 | Installation and UEFI troubleshooting | They say to use a USB drive smaller than 8 GB, but the 4.3.2 image is 8.46 GB. The installation troubleshooting page also calls the image "over 4GB", which is outdated. |
+| D3 | Installation and UEFI troubleshooting | For a black screen when booting from USB, they suggest a drive (or a FAT32 partition) smaller than 8 GB, but the 4.3.2 image is 8.46 GB and can't fit. The installation troubleshooting page also calls the image "over 4GB", which is outdated. |
 | D4 | R4.3 release notes vs. supported releases | The release notes name Fedora 42 as the default template, while the supported-releases page now lists only Fedora 43 and 44. After installing, check that page and upgrade any template that's no longer listed. |
 | D5 | USB keyboard setup | The manual steps edit `/etc/qubes-rpc/policy/qubes.InputKeyboard`, an old-style policy file. The glossary and the qrexec docs put policies in `/etc/qubes/policy.d/`, and the 4.2 upgrade tool converts old-style files. The `qubesctl state.sls qvm.usb-keyboard` route avoids editing by hand. |
 | D6 | USB keyboard setup | The "USB keyboard on a separate USB controller" procedure is titled "Qubes 4.1", and `usbcore.authorized_default=0` is marked "Qubes 4.1 only". |
@@ -1312,6 +1315,7 @@ We found these while reading. Treat the affected instructions with care, or chec
 | D12 | Getting started, user interface | It describes "the bar at the top of your screen in Qubes 4.2". |
 | D13 | Getting started, adding qubes | It says to use "Create Qubes VM", which the 4.3 release notes say is retired in favour of "Create New Qube". The page's next line already uses Create New Qube. |
 | D14 | Architecture | It lists USB sandboxing as a "currently experimental feature", while the getting-started page lists sys-usb among the qubes set up at first boot. |
+| D15 | FAQ, automation | It names Salt as the native tool and points to the unofficial ansible-qubes toolkit, while the 4.3 release notes list "Support for Ansible" as a new experimental feature. |
 
 ### 5.3 Glossary
 
@@ -1334,7 +1338,7 @@ We found these while reading. Treat the affected instructions with care, or chec
 | **Management qube** | A qube used to automate the system's configuration with Salt |
 | **Microcode** | Updatable low-level code inside the CPU; some CPU flaws can only be fixed by updating it |
 | **Named disposable** | A disposable with a permanent name |
-| **Net qube** | The qube that provides another qube's network access; *None* means offline; formerly netvm |
+| **Net qube** | The service qube that gives a qube its network access, and the setting that names it; *None* means offline. Named `netvm` internally, as in `qvm-prefs` |
 | **Policy** | A rule, in `/etc/qubes/policy.d`, that governs what qubes may do to each other |
 | **PVH** | The Xen mode used for most qubes: those without PCI devices |
 | **QMSK** | The Qubes Master Signing Key, at the root of the chain of trust ([3.4](#34-download-and-verify-the-iso)) |
@@ -1366,7 +1370,7 @@ The docs have 192 pages (178 in the table of contents and 14 linked from other p
 | Troubleshooting | 🟡 | ✅ [Installation](https://doc.qubes-os.org/en/latest/user/troubleshooting/installation-troubleshooting.html), [UEFI](https://doc.qubes-os.org/en/latest/user/troubleshooting/uefi-troubleshooting.html) · 🟡 [GUI](https://doc.qubes-os.org/en/latest/user/troubleshooting/gui-troubleshooting.html), [hardware](https://doc.qubes-os.org/en/latest/user/troubleshooting/hardware-troubleshooting.html), [USB](https://doc.qubes-os.org/en/latest/user/troubleshooting/usb-troubleshooting.html) |
 | Security in Qubes | 🟡 | ✅ [Anti Evil Maid](https://doc.qubes-os.org/en/latest/user/security-in-qubes/anti-evil-maid.html) · 🟡 [Device handling security](https://doc.qubes-os.org/en/latest/user/security-in-qubes/device-handling-security.html), [Firewall](https://doc.qubes-os.org/en/latest/user/security-in-qubes/firewall.html) |
 | Advanced topics | 🟡 | 🟡 [USB qubes](https://doc.qubes-os.org/en/latest/user/advanced-topics/usb-qubes.html) |
-| Reference | ✅ | [Glossary](https://doc.qubes-os.org/en/latest/user/reference/glossary.html) |
+| Reference | 🟡 | ✅ [Glossary](https://doc.qubes-os.org/en/latest/user/reference/glossary.html) · ⬜ [Command-line tools](https://doc.qubes-os.org/en/latest/user/reference/tools.html) |
 | Project security | 🟡 | ✅ [Verifying signatures](https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html), [Security pack](https://doc.qubes-os.org/en/latest/project-security/security-pack.html) · ⬜ [Security center](https://doc.qubes-os.org/en/latest/project-security/security.html) |
 | Developer documentation | 🟡 | ✅ [Architecture](https://doc.qubes-os.org/en/latest/developer/system/architecture.html), [Security design goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html), [Security-critical code](https://doc.qubes-os.org/en/latest/developer/system/security-critical-code.html) · 🟡 [R4.3 release notes](https://doc.qubes-os.org/en/latest/developer/releases/4_3/release-notes.html) |
 | External (community) documentation | ⬜ | — |
@@ -1391,6 +1395,8 @@ Outside the docs, we also used the Qubes security pack (keys, digests, bulletins
 
 > [!WARNING]
 > **These values are not a trust anchor.** The keys and the docs both come from the Qubes project's GitHub repositories, so this shows only that they agree with each other, not that they are genuine. Authenticate the master key fingerprint yourself ([3.4, step 2](#step-2-authenticate-the-fingerprint)). The SHA-256 gives an extra check on your download (on Linux: `sha256sum Qubes-R4.3.2-x86_64.iso`); the signature check is the real verification.
+
+**Second pass.** On 2026-12-09, a separate review re-checked about 290 claims in Parts I, II and IV and sections 5.2 to 5.4 against the source files of the docs and the security pack. It found one error (which version of Split GPG had a 2026 bulletin) and eight smaller issues, such as overstated wording and an undercount of the bulletins that require a restart. All are fixed in this version.
 
 **The project's claims, which we report but haven't checked:** the size of the trusted computing base and of the GUI code in dom0 ([2.9](#29-what-you-must-trust)); the organizations and experts said to rely on Qubes ([1.8](#18-who-it-fits)); "tens of thousands" of users ([1.2](#12-what-qubes-os-is)); and that breaking out of Xen is "very unlikely" ([1.4](#14-what-it-does-not-protect-you-from)).
 
